@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaBank AI | Smart Banking</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+        <div class="brand">✦ NovaBank AI</div>
+
+        <h1>Welcome back</h1>
+        <p>Intelligent banking, made simple.</p>
+
+        <input
+            type="text"
+            id="registerName"
+            placeholder="Full name (registration only)"
+        >
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Email address"
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+        >
+
+        <button id="loginBtn" class="primary-btn">
+            Sign In
+        </button>
+
+        <button id="registerBtn" class="secondary-btn">
+            Create Account
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
+
+
+<div id="app" class="app-layout" hidden>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            ✦ NovaBank AI
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav>
+
+            <button class="nav-link active" data-page="dashboard">
+                ◈ Dashboard
+            </button>
+
+            <button class="nav-link" data-page="accounts">
+                ▣ Accounts
+            </button>
+
+            <button class="nav-link" data-page="transactions">
+                ⇄ Transactions
+            </button>
+
+            <button class="nav-link" data-page="loans">
+                ◉ Loans
+            </button>
+
+            <button class="nav-link" data-page="assistant">
+                ✧ AI Assistant
+            </button>
+
+            <button class="nav-link" data-page="documents">
+                ▤ Documents
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-badge">
+                <span class="status-dot"></span>
+                AI Banking Assistant
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">YOUR FINANCIAL WORKSPACE</span>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <div class="profile-pill">
+                <span class="avatar">Y</span>
+                <span id="customerName">Customer</span>
+            </div>
+
+        </header>
+
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="eyebrow light">YOUR MONEY, SIMPLIFIED</span>
+                    <h1>Bank smarter with AI.</h1>
+                    <p>
+                        Manage your accounts, track transactions,
+                        and get intelligent assistance.
+                    </p>
+                </div>
+
+                <div class="banner-symbol">✦</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Balance</span>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <small>Across all active accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active Accounts</span>
+                    <h2 id="totalAccounts">0</h2>
+                    <small>Savings and current</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>AI Assistant</span>
+                    <h2 class="green-text">Ready</h2>
+                    <small>Five specialized agents</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Your Accounts</h3>
+                    <button onclick="showPage('accounts')" class="text-btn">
+                        View all →
+                    </button>
+                </div>
+
+                <div id="dashboardAccounts"></div>
+
+            </div>
+
+        </section>
+
+
+        <section id="accounts" class="page">
+
+            <div class="panel">
+
+                <h3>Create Bank Account</h3>
+
+                <div class="form-row">
+
+                    <select id="accountType">
+                        <option value="savings">Savings Account</option>
+                        <option value="current">Current Account</option>
+                    </select>
+
+                    <button id="createAccountBtn" class="primary-btn">
+                        Create Account
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>My Bank Accounts</h3>
+
+                <div id="accountsList"></div>
+
+            </div>
+
+        </section>
+
+
+        <section id="transactions" class="page">
+
+            <div class="panel">
+
+                <h3>New Transaction</h3>
+
+                <div class="form-grid">
+
+                    <label>
+                        Transaction Type
+                        <select id="transactionType">
+                            <option value="deposit">Deposit</option>
+                            <option value="withdraw">Withdraw</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Amount (INR)
+                        <input
+                            type="number"
+                            id="transactionAmount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                        >
+                    </label>
+
+                    <label>
+                        Source Account ID
+                        <input
+                            type="number"
+                            id="sourceAccount"
+                            min="1"
+                            placeholder="For withdrawal / transfer"
+                        >
+                    </label>
+
+                    <label>
+                        Target Account ID
+                        <input
+                            type="number"
+                            id="targetAccount"
+                            min="1"
+                            placeholder="For deposit / transfer"
+                        >
+                    </label>
+
+                </div>
+
+                <button id="submitTransactionBtn" class="primary-btn">
+                    Submit Transaction
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Transaction History</h3>
+
+                <div class="form-row">
+
+                    <input
+                        type="number"
+                        id="historyAccountId"
+                        min="1"
+                        placeholder="Enter account ID"
+                    >
+
+                    <button id="loadHistoryBtn" class="secondary-btn">
+                        View History
+                    </button>
+
+                </div>
+
+                <div id="transactionHistory"></div>
+
+            </div>
+
+        </section>
+
+
+        <section id="loans" class="page">
+
+            <div class="panel">
+
+                <h3>Apply for a Loan</h3>
+
+                <div class="form-grid">
+
+                    <label>
+                        Loan Product
+                        <select id="loanType">
+                            <option value="personal">Personal Loan · 12%</option>
+                            <option value="home">Home Loan · 8.5%</option>
+                            <option value="education">Education Loan · 10%</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Loan Amount
+                        <input
+                            type="number"
+                            id="loanAmount"
+                            min="1"
+                            placeholder="100000"
+                        >
+                    </label>
+
+                    <label>
+                        Tenure (Months)
+                        <input
+                            type="number"
+                            id="loanMonths"
+                            min="1"
+                            max="480"
+                            placeholder="24"
+                        >
+                    </label>
+
+                </div>
+
+                <button id="applyLoanBtn" class="primary-btn">
+                    Submit Application
+                </button>
+
+                <div id="emiResult"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>My Loan Applications</h3>
+
+                <button id="loadLoansBtn" class="secondary-btn">
+                    Refresh Applications
+                </button>
+
+                <div id="loansList"></div>
+
+            </div>
+
+        </section>
+
+
+        <section id="assistant" class="page">
+
+            <div class="chat-panel">
+
+                <div class="chat-header">
+
+                    <div class="chat-icon">✧</div>
+
+                    <div>
+                        <h3>Nova AI Assistant</h3>
+                        <p>Powered by specialized banking agents</p>
+                    </div>
+
+                    <span class="online-tag">● Online</span>
+
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="chat-bubble bot">
+
+                        Hello! I'm Nova, your AI banking assistant.
+
+                        I can help with:
+                        <br><br>
+                        • Account balances<br>
+                        • Transaction history<br>
+                        • Loan EMI calculations<br>
+                        • Banking policies<br>
+                        • Transaction analysis
+
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <input
+                        id="chatInput"
+                        placeholder="Ask anything about your banking..."
+                    >
+
+                    <button id="sendChatBtn" class="primary-btn">
+                        Send →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="documents" class="page">
+
+            <div class="panel">
+
+                <h3>Banking Policy Knowledge Base</h3>
+
+                <p class="muted">
+                    Upload approved sample banking policies to
+                    enable document-based AI answers.
+                </p>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">▤</div>
+
+                    <h3>Upload a Policy Document</h3>
+
+                    <p>PDF or TXT · Maximum 2 MB</p>
+
+                    <input
+                        type="file"
+                        id="documentFile"
+                        accept=".pdf,.txt"
+                    >
+
+                    <button id="uploadDocumentBtn" class="primary-btn">
+                        Upload Document
+                    </button>
+
+                </div>
+
+                <div id="uploadResult"></div>
+
+            </div>
+
+        </section>
+
+
+        <div id="toast" class="toast" role="status"></div>
+
+    </main>
+
+</div>
+
+<script type="module" src="js/api.js"></script>
+
+</body>
+</html>

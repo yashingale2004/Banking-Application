@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pymysql
+cryptography
+pydantic
+email-validator
+python-multipart
+itsdangerous
+openai
+langchain
+langchain-openai
+langgraph
+chromadb
+pypdf
